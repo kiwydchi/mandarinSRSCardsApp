@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import jakarta.annotation.PostConstruct;
@@ -41,6 +42,12 @@ public class CardService {
 
     public Optional<JsonNode> findBySimplified(String word) {
         return Optional.ofNullable(bySimplified.get(word));
+    }
+
+    public List<Card> findByUsername(String username) {
+        List<Card> cards = cardRepository.findByUsername(username)
+            .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
+        return cards;
     }
 
     public List<JsonNode> findAll() {

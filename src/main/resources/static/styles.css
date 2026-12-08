@@ -117,10 +117,8 @@ form {
 }
 
 .rate.forgot   { border-color: rgba(251, 113, 133, .55); background: rgb(173, 12, 12);}
-.rate.forgot:hover   { background: rgba(251, 113, 133, .12); }
 
-.rate.remember { border-color: rgba(139, 125, 61, 0.6); background: rgb(184, 204, 70);}
-.rate.remember:hover { background: rgba(234, 225, 94, 0.12); }
+.rate.remember { border-color: rgba(139, 125, 61, 0.6); background: rgb(173, 177, 121);}
 
 .btn:focus-visible {
   outline: 3px solid var(--accent-2);
@@ -134,21 +132,10 @@ form {
   box-shadow: 0 8px 24px rgba(56, 189, 248, 0.30);
 }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45);
-}
-
 .btn-secondary {
   border: 2px solid var(--accent);
   color: var(--accent);
   background: transparent;
-}
-
-.btn-secondary:hover {
-  transform: translateY(-2px);
-  background: rgba(234, 94, 101, 0.12);
-  box-shadow: 0 12px 30px rgba(102, 41, 41, 0.2);
 }
 
 .btn:active { transform: translateY(0); }
