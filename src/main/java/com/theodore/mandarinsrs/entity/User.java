@@ -16,6 +16,9 @@ public class User {
     @Column(name="password", nullable=false, length=60)
     private String password;
 
+    @Column(name="hsk", nullable=false, length=1)
+    private int hsk;
+
     public User() {}
 
     public User(String username, String password) {
@@ -37,5 +40,15 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public int getHsk()
+    {
+        return hsk;
+    }
+
+    public void setHsk(int hsk)
+    {
+        this.hsk = hsk;
     }
 }

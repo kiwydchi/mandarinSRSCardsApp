@@ -132,7 +132,7 @@
       try {
         await fetch('/api/csrf', { credentials: 'same-origin' });
       } catch (err) {
-        console.warn('[test-run] CSRF bootstrap failed —', err.message);
+        console.warn('[test-run] CSRF bootstrap failed -', err.message);
       }
     }
 
@@ -202,8 +202,8 @@
 
         throw new Error('unexpected payload shape');
       } catch (err) {
-        console.info('[test-run] unable to find cards —', err.message);
-        return [];                             // was `return;` → undefined
+        console.warn('[test-run] unable to find cards -', err.message);
+        return [];                             // was `return;` undefined
       }
     }
 
@@ -436,7 +436,7 @@
         console.debug('[test-run] review sent', payload);
       } catch (err) {
         offlineQueue.push(payload);
-        console.warn('[test-run] review kept locally —', err.message, payload);
+        console.warn('[test-run] review kept locally -', err.message, payload);
       }
     }
 

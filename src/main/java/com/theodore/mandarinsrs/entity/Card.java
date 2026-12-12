@@ -28,6 +28,8 @@ public class Card {
     @Column(name = "reviewed_at", nullable = false)
     private String reviewedAt;
 
+    public Card() {}
+
     public Card(String username, String word, Boolean known, int level, String reviewedAt) {
         this.username = username;
         this.word = word;
@@ -41,6 +43,10 @@ public class Card {
         this.known = known;
         this.level = level;
         this.reviewedAt = reviewedAt;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public String getUsername() {
@@ -59,7 +65,7 @@ public class Card {
         this.word = word;
     }
 
-    public Boolean getKnown() {
+    public Boolean isKnown() {
         return known;
     }
 
