@@ -1,7 +1,6 @@
 :root {
       --bg:        #f3ecec;
-      --accent:    #bb2626;
-      --accent-2:  #8d1414;
+      --accent:    #8d1414;
       --text:      #000000;
       --muted:     #1a1415;
       --field-bg:  rgba(24, 6, 6, 0.05);
@@ -44,7 +43,7 @@ body {
   font-size: clamp(1.75rem, 5vw, 2.5rem);
   font-weight: 800;
   letter-spacing: 0.04em;
-  background: var(--accent-2);
+  background: var(--accent);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -121,14 +120,14 @@ form {
 .rate.remember { border-color: rgba(139, 125, 61, 0.6); background: rgb(173, 177, 121);}
 
 .btn:focus-visible {
-  outline: 3px solid var(--accent-2);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
 .btn-primary {
   border: 2px solid transparent;
   color: #1a0505;
-  background: var(--accent-2);
+  background: #efbf04;
   box-shadow: 0 8px 24px rgba(56, 189, 248, 0.30);
 }
 
@@ -282,7 +281,7 @@ form {
 
 .form-pinyin {
   font-size: 1rem;
-  color: var(--accent-2);
+  color: var(--accent);
   letter-spacing: .02em;
 }
 
@@ -340,7 +339,7 @@ form {
   font-size: 1rem;
   font-weight: 600;
 }
-.wc-py   { color: var(--accent-2); }
+.wc-py   { color: var(--accent); }
 .wc-mean { color: var(--muted); }
 
 /* Summary */
@@ -351,7 +350,7 @@ form {
   font-size: clamp(1.5rem, 4.5vw, 2rem);
   font-weight: 800;
   letter-spacing: .03em;
-  background: var(--accent-2);
+  background: var(--accent);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -405,7 +404,7 @@ form {
 .btn:hover  { transform: translateY(-2px); }
 .btn:active { transform: translateY(0); }
 .btn:focus-visible {
-  outline: 3px solid var(--accent-2);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 

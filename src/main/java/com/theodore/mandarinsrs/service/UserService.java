@@ -54,4 +54,10 @@ public class UserService implements UserDetailsService {
             .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
         return user;
     }
+
+    public void changeHsk(String username, int level) {
+        User user = userRepository.findByUsername(username)
+            .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
+        user.setHsk(level);
+    }
 }

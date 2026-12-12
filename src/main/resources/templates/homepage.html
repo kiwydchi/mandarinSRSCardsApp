@@ -18,6 +18,18 @@
       <a class="btn btn-primary" id="login" href="login">Log In</a>
       <a class="btn btn-secondary" id="register" href="register">Register</a>
       <a class="btn btn-secondary" id="review" href="review" hidden>Review</a>
+      <a class="btn btn-secondary" id="settings" hidden>Settings</a>
+      <form id="level-form" hidden>
+        <label for="level-select">HSK level</label>
+        <select id="level-select" name="level" required>
+          <option value="" disabled>Choose a level</option>
+          <option th:each="lvl : ${#numbers.sequence(1,7)}"
+                  th:value="${lvl}"
+                  th:text="${lvl == 7 ? '7-9' : lvl}"
+                  th:selected="${lvl == currentLevel}">1</option>
+        </select>
+        <a class="btn btn-secondary" id="save">Save</a>
+      </form>
     </div>
   </main>
 
@@ -25,13 +37,65 @@
     const loginEl         = document.getElementById('login');
     const registerEl      = document.getElementById('register');
     const reviewEl        = document.getElementById('review');
+    const settingsEl      = document.getElementById('settings');
     const usernameEl      = document.getElementById('username');
+    const levelEl         = document.getElementById('level-form');
+    const saveEl          = document.getElementById('save');
 
     if (usernameEl.innerText != "") {
       loginEl.hidden = true;
       registerEl.hidden = true;
       reviewEl.hidden = false;
+      settingsEl.hidden = false;
     }
+    
+    settingsEl.addEventListener('click', revealSettings);
+    saveEl.addEventListener('click', saveSettings);
+
+    function revealSettings() {
+      loginEl.hidden = true;
+      registerEl.hidden = true;
+      reviewEl.hidden = true;
+      settingsEl.hidden = true;
+      levelEl.hidden = false;
+    }
+
+    function readCookie(name) {
+      return document.cookie.split('; ')
+        .find(c => c.startsWith(name + '='))?.split('=')[1] ?? '';
+    }
+
+    async function saveSettings(params) {
+      if (readCookie('XSRF-TOKEN') == '') {
+        try {
+          await fetch('/api/csrf', { credentials: 'same-origin' });
+        } catch (err) {
+          console.warn('[test-run] CSRF bootstrap failed -', err.message);
+        }
+      }
+      try {
+        const res = await fetch('/settings', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-XSRF-TOKEN': readCookie('XSRF-TOKEN')
+          },
+          body: JSON.stringify({ level: Number(levelEl.level.value) })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        console.debug('Settings saved');
+      } catch (err) {
+        console.warn('Unable to save settings -', err.message);
+      } finally {
+        loginEl.hidden = true;
+        registerEl.hidden = true;
+        reviewEl.hidden = false;
+        settingsEl.hidden = false;
+        levelEl.hidden = true;
+      }
+    }
+    
   </script>
 </body>
 </html>

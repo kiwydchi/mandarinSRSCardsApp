@@ -48,20 +48,6 @@ public class RestAPIController {
         .orElseGet(() -> ResponseEntity.notFound().build());
   }
 
-  /*@GetMapping("/random")
-  public ResponseEntity<List<JsonNode>> random(@RequestParam(defaultValue = "20") int count, Authentication auth) {
-    String username = auth.getName();
-    User user = userService.findByUsername(username);
-    int hsk = user.getHsk();
-    List<JsonNode> all = cardService.findAll();
-    int n = Math.max(1, Math.min(count, 100));
-    List<JsonNode> copy = new ArrayList<>(all);
-    Collections.shuffle(copy, ThreadLocalRandom.current());
-    return ResponseEntity.ok()
-        .cacheControl(CacheControl.noStore()) 
-        .body(copy.subList(0, n));
-  }*/
-
   @GetMapping("/random")
   public ResponseEntity<List<JsonNode>> random(
           @RequestParam(defaultValue = "20") int count,
@@ -73,7 +59,6 @@ public class RestAPIController {
     User user = userService.findByUsername(username);
     int UserHsk = user.getHsk();
 
-    // One query: Map<simplified, ReviewRecord>
     Map<String, Card> reviews = cardService.findByUsername(username).stream()
             .collect(Collectors.toMap(Card::getWord, Function.identity()));
             
